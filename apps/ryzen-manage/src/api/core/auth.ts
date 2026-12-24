@@ -1,4 +1,4 @@
-import {baseRequestClient, requestClient} from '#/api/request';
+import { baseRequestClient, requestClient } from '#/api/request';
 
 export namespace AuthApi {
   export interface getMessageEncryptorResp {
@@ -44,7 +44,10 @@ export async function getMessageEncryptorApi() {
  * 登录
  */
 export async function loginApi(data: AuthApi.LoginParams) {
-  return requestClient.post<AuthApi.LoginResult>('/tenant/public/account-token', data);
+  return requestClient.post<AuthApi.LoginResult>(
+    '/tenant/public/account-token',
+    data,
+  );
 }
 
 /**
@@ -54,7 +57,7 @@ export async function refreshTokenApi(data: AuthApi.RefreshTokenParams) {
   const resp = await baseRequestClient.post(
     '/tenant/public/access-token',
     data,
-    {withCredentials: true},
+    { withCredentials: true },
   );
   return resp?.data.result as AuthApi.RefreshTokenResult;
 }
@@ -72,5 +75,7 @@ export async function logoutApi(tokenId: null | string) {
  * 获取用户权限码
  */
 export async function getPermissionsApi() {
-  return await requestClient.get<[]>('/tenant/account-permissions') as AuthApi.PermissionsResult [];
+  return (await requestClient.get<[]>(
+    '/tenant/account-permissions',
+  )) as AuthApi.PermissionsResult[];
 }

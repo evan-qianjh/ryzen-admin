@@ -1,4 +1,4 @@
-import { requestClient } from "#/api/request";
+import { requestClient } from '#/api/request';
 
 export namespace SystemAccountRoleApi {
   export interface GetAccountRolesReq {
@@ -16,20 +16,21 @@ export namespace SystemAccountRoleApi {
   }
 }
 
-export async function getAccountRoles(req: SystemAccountRoleApi.GetAccountRolesReq) {
+export async function getAccountRoles(
+  req: SystemAccountRoleApi.GetAccountRolesReq,
+) {
   return await requestClient.get<SystemAccountRoleApi.GetAccountRoleRes[]>(
-    '/tenant/account-roles',{ params: req }
-  )
+    '/tenant/account-roles',
+    { params: req },
+  );
 }
 
-export async function postAccountRole(req: SystemAccountRoleApi.PostAccountRoleReq) {
-  return await requestClient.post(
-    '/tenant/account-role', req
-  )
+export async function postAccountRole(
+  req: SystemAccountRoleApi.PostAccountRoleReq,
+) {
+  return await requestClient.post('/tenant/account-role', req);
 }
 
 export async function deleteAccountRole(id: string) {
-  return await requestClient.delete(
-    '/tenant/account-role/' + id,
-  )
+  return await requestClient.delete(`/tenant/account-role/${id}`);
 }

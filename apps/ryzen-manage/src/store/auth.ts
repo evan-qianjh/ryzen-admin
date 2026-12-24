@@ -11,7 +11,13 @@ import { notification } from 'ant-design-vue';
 import JSEncrypt from 'jsencrypt';
 import { defineStore } from 'pinia';
 
-import { getMessageEncryptorApi, getPermissionsApi, getUserInfoApi, loginApi, logoutApi } from '#/api';
+import {
+  getMessageEncryptorApi,
+  getPermissionsApi,
+  getUserInfoApi,
+  loginApi,
+  logoutApi,
+} from '#/api';
 import { $t } from '#/locales';
 
 /**
@@ -45,13 +51,9 @@ export const useAuthStore = defineStore('auth', () => {
     // 异步处理用户登录操作并获取 accessToken
     let userInfo: null | UserInfo = null;
     try {
-
       // 密码加密
       const encryptor = await getMessageEncryptorApi();
-      params.password = encryptPassword(
-        params.password,
-        encryptor.publicKey,
-      );
+      params.password = encryptPassword(params.password, encryptor.publicKey);
       params.keyId = encryptor.keyId;
 
       loginLoading.value = true;
@@ -62,10 +64,9 @@ export const useAuthStore = defineStore('auth', () => {
         accessStore.setToken(id, accessToken, refreshToken);
 
         // 获取用户信息并存储到 accessStore 中
-        const [fetchUserInfoResult, fetchAccessCodesResult] = await Promise.all([
-          fetchUserInfo(),
-          fetchAccessCodes(),
-        ]);
+        const [fetchUserInfoResult, fetchAccessCodesResult] = await Promise.all(
+          [fetchUserInfo(), fetchAccessCodes()],
+        );
 
         userInfo = fetchUserInfoResult;
 
@@ -134,8 +135,8 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function fetchAccessCodes() {
     const permissions = await getPermissionsApi();
-    const accessCodes = permissions.map(item => item.symbol);
-    accessStore.setAccessCodes(accessCodes)
+    const accessCodes = permissions.map((item) => item.symbol);
+    accessStore.setAccessCodes(accessCodes);
     return accessCodes;
   }
 

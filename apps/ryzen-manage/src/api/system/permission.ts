@@ -1,7 +1,6 @@
-import { requestClient } from "#/api/request";
+import { requestClient } from '#/api/request';
 
 export namespace SystemPermissionApi {
-
   export interface GetPermissionReq {
     enabled?: boolean;
   }
@@ -15,8 +14,11 @@ export namespace SystemPermissionApi {
   }
 }
 
-export async function getPermissions(req: SystemPermissionApi.GetPermissionReq) {
+export async function getPermissions(
+  req: SystemPermissionApi.GetPermissionReq,
+) {
   return await requestClient.get<SystemPermissionApi.GetPermissionRes[]>(
-    '/tenant/permissions', { params: req}
-  )
+    '/tenant/permissions',
+    { params: req },
+  );
 }

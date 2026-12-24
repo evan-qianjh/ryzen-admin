@@ -1,12 +1,12 @@
-import type {FormValues, TableActionProps} from '@vben/common-ui';
+import type { FormValues, TableActionProps } from '@vben/common-ui';
 import type { VxeTableGridOptions } from '@vben/plugins/vxe-table';
 import type { Recordable } from '@vben/types';
 
 import type { ComponentPropsMap, ComponentType } from './component';
 
-import {defineComponent, h} from 'vue';
+import { defineComponent, h } from 'vue';
 
-import {useAccess} from "@vben/access";
+import { useAccess } from '@vben/access';
 import { VbenTableAction as VbenTableActionCore } from '@vben/common-ui';
 import { IconifyIcon } from '@vben/icons';
 import { $te } from '@vben/locales';
@@ -17,7 +17,14 @@ import {
 import { get, isFunction, isString } from '@vben/utils';
 
 import { objectOmit } from '@vueuse/core';
-import { Button, Dropdown, Image, Popconfirm, Switch, Tag } from 'ant-design-vue';
+import {
+  Button,
+  Dropdown,
+  Image,
+  Popconfirm,
+  Switch,
+  Tag,
+} from 'ant-design-vue';
 
 import { $t } from '#/locales';
 
@@ -314,57 +321,57 @@ setupVbenVxeTable({
             const menuCodeSet = new Set(menuCodes);
             const inlineBtns = hasMenuCodes
               ? operations
-                .filter((opt) => !menuCodeSet.has(opt.code))
-                .map((operation) => renderOperation(operation))
+                  .filter((opt) => !menuCodeSet.has(opt.code))
+                  .map((operation) => renderOperation(operation))
               : [];
             const menuBtns = hasMenuCodes
               ? operations
-                .filter((opt) => menuCodeSet.has(opt.code))
-                .map((operation) => renderOperation(operation))
+                  .filter((opt) => menuCodeSet.has(opt.code))
+                  .map((operation) => renderOperation(operation))
               : btns;
             const dropdownBtn =
               menuBtns.length > 0
                 ? [
-                  h(
-                    Dropdown,
-                    {
-                      getPopupContainer: () => document.body,
-                      placement:
-                        column.align === 'left'
-                          ? 'bottomLeft'
-                          : 'bottomRight',
-                      trigger: ['click'],
-                      ...dropdownProps,
-                    },
-                    {
-                      default: () =>
-                        h(
-                          'span',
-                          {
-                            class: 'inline-flex cursor-pointer',
-                          },
-                          [renderMenuTrigger()],
-                        ),
-
-                      popupRender: () =>
-                        h(
-                          'div',
-                          {
-                            class:
-                              'ant-dropdown-menu flex flex-col gap-1 p-1',
-
-                            onClick: (event: MouseEvent) =>
-                              event.stopPropagation(),
-
-                            style: {
-                              minWidth: '80px',
+                    h(
+                      Dropdown,
+                      {
+                        getPopupContainer: () => document.body,
+                        placement:
+                          column.align === 'left'
+                            ? 'bottomLeft'
+                            : 'bottomRight',
+                        trigger: ['click'],
+                        ...dropdownProps,
+                      },
+                      {
+                        default: () =>
+                          h(
+                            'span',
+                            {
+                              class: 'inline-flex cursor-pointer',
                             },
-                          },
-                          menuBtns,
-                        ),
-                    },
-                  ),
-                ]
+                            [renderMenuTrigger()],
+                          ),
+
+                        popupRender: () =>
+                          h(
+                            'div',
+                            {
+                              class:
+                                'ant-dropdown-menu flex flex-col gap-1 p-1',
+
+                              onClick: (event: MouseEvent) =>
+                                event.stopPropagation(),
+
+                              style: {
+                                minWidth: '80px',
+                              },
+                            },
+                            menuBtns,
+                          ),
+                      },
+                    ),
+                  ]
                 : [];
 
             return hasMenuCodes && menuButtonPosition === 'left'
@@ -412,7 +419,6 @@ export const useVbenVxeGrid = <
   useGrid<T, ComponentType, ComponentPropsMap, TFormValues, TSubmitValues>(
     ...rest,
   );
-
 
 /**
  * 表格操作按钮组件

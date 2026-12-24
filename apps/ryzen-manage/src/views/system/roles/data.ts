@@ -116,7 +116,10 @@ export function useColumns<T = SystemRoleApi.GetRolesRes>(
     {
       cellRender: {
         attrs: { beforeChange: onStatusChange },
-        name: onStatusChange && hasAccessByCodes(['/system/roles:enabled']) ? 'CellSwitch' : 'CellTag',
+        name:
+          onStatusChange && hasAccessByCodes(['/system/roles:enabled'])
+            ? 'CellSwitch'
+            : 'CellTag',
         // enabled 字段为 boolean 类型，覆盖渲染器默认的 1/0 选中值
         props: { checkedValue: true, unCheckedValue: false },
       },

@@ -7,6 +7,7 @@ import type {
   OnActionClickParams,
   VxeTableGridOptions,
 } from '#/adapter/vxe-table';
+import type { SystemRoleApi } from '#/api';
 
 import { useAccess } from '@vben/access';
 import { Page, useVbenDrawer } from '@vben/common-ui';
@@ -15,7 +16,7 @@ import { Plus } from '@vben/icons';
 import { Button, message, Modal } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
-import { deleteRole, getRoles, patchRole, type SystemRoleApi} from '#/api';
+import { deleteRole, getRoles, patchRole } from '#/api';
 import { $t } from '#/locales';
 import { createDateRangeCodec } from '#/utils/date-range-codec';
 
@@ -49,7 +50,7 @@ const [AddFormDrawer, addFormDrawerApi] = useVbenDrawer({
 const [EditFormDrawer, editFormDrawerApi] = useVbenDrawer({
   connectedComponent: EditForm,
   destroyOnClose: true,
-})
+});
 
 /* 表格 */
 const [Grid, gridApi] = useVbenVxeGrid({
@@ -182,7 +183,6 @@ function onCreate() {
 </script>
 <template>
   <Page auto-content-height>
-
     <!--  新增表单  -->
     <AddFormDrawer @success="onRefresh" />
     <!--  编辑表单  -->
