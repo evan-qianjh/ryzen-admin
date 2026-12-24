@@ -20,7 +20,7 @@ export async function getAccountRoles(
   req: SystemAccountRoleApi.GetAccountRolesReq,
 ) {
   return await requestClient.get<SystemAccountRoleApi.GetAccountRoleRes[]>(
-    '/tenant/account-roles',
+    '/manage/account-roles',
     { params: req },
   );
 }
@@ -28,9 +28,9 @@ export async function getAccountRoles(
 export async function postAccountRole(
   req: SystemAccountRoleApi.PostAccountRoleReq,
 ) {
-  return await requestClient.post('/tenant/account-role', req);
+  return await requestClient.post('/manage/account-role', req);
 }
 
 export async function deleteAccountRole(id: string) {
-  return await requestClient.delete(`/tenant/account-role/${id}`);
+  return await requestClient.delete(`/manage/account-role/${id}`);
 }

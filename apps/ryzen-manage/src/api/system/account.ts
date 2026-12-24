@@ -57,14 +57,14 @@ export namespace SystemAccountApi {
 
 export async function getAccounts(req: SystemAccountApi.GetAccountsReq) {
   return await requestClient.get<SystemAccountApi.OffsetPageRes>(
-    '/tenant/accounts',
+    '/manage/accounts',
     { params: req },
   );
 }
 
 export async function postAccount(req: SystemAccountApi.PostAccountReq) {
   return await requestClient.post<SystemAccountApi.PostAccountRes>(
-    '/tenant/account',
+    '/manage/account',
     req,
   );
 }
@@ -73,12 +73,12 @@ export async function patchAccount(
   id: string,
   req: SystemAccountApi.PatchAccountReq,
 ) {
-  return await requestClient.patch(`/tenant/account/${id}`, req);
+  return await requestClient.patch(`/manage/account/${id}`, req);
 }
 
 export async function putAccountRoles(
   id: string,
   req: SystemAccountApi.PutAccountRolesReq,
 ) {
-  return await requestClient.put(`/tenant/account/${id}/roles`, req);
+  return await requestClient.put(`/manage/account/${id}/roles`, req);
 }

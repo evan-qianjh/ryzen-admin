@@ -36,7 +36,7 @@ export namespace AuthApi {
 
 export async function getMessageEncryptorApi() {
   return requestClient.get<AuthApi.getMessageEncryptorResp>(
-    '/tenant/public/message-encryptor',
+    '/manage/public/message-encryptor',
   );
 }
 
@@ -45,7 +45,7 @@ export async function getMessageEncryptorApi() {
  */
 export async function loginApi(data: AuthApi.LoginParams) {
   return requestClient.post<AuthApi.LoginResult>(
-    '/tenant/public/account-token',
+    '/manage/public/account-token',
     data,
   );
 }
@@ -55,7 +55,7 @@ export async function loginApi(data: AuthApi.LoginParams) {
  */
 export async function refreshTokenApi(data: AuthApi.RefreshTokenParams) {
   const resp = await baseRequestClient.post(
-    '/tenant/public/access-token',
+    '/manage/public/access-token',
     data,
     { withCredentials: true },
   );
@@ -66,7 +66,7 @@ export async function refreshTokenApi(data: AuthApi.RefreshTokenParams) {
  * 退出登录
  */
 export async function logoutApi(tokenId: null | string) {
-  return requestClient.delete(`/tenant/account-token/${tokenId}`, {
+  return requestClient.delete(`/manage/account-token/${tokenId}`, {
     withCredentials: true,
   });
 }
@@ -76,6 +76,6 @@ export async function logoutApi(tokenId: null | string) {
  */
 export async function getPermissionsApi() {
   return (await requestClient.get<[]>(
-    '/tenant/account-permissions',
+    '/manage/account-permissions',
   )) as AuthApi.PermissionsResult[];
 }

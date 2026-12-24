@@ -34,7 +34,7 @@ export namespace SystemRoleApi {
  * @param req
  */
 export async function getRoles(req: SystemRoleApi.GetRolesReq) {
-  return await requestClient.get<SystemRoleApi.GetRolesRes[]>('/tenant/roles', {
+  return await requestClient.get<SystemRoleApi.GetRolesRes[]>('/manage/roles', {
     params: req,
   });
 }
@@ -44,7 +44,7 @@ export async function getRoles(req: SystemRoleApi.GetRolesReq) {
  * @param req
  */
 export async function postRole(req: SystemRoleApi.PostRoleReq) {
-  return await requestClient.post('/tenant/role', req);
+  return await requestClient.post('/manage/role', req);
 }
 
 /**
@@ -53,7 +53,7 @@ export async function postRole(req: SystemRoleApi.PostRoleReq) {
  * @param req
  */
 export async function patchRole(id: string, req: SystemRoleApi.PatchRoleReq) {
-  return await requestClient.patch(`/tenant/role/${id}`, req);
+  return await requestClient.patch(`/manage/role/${id}`, req);
 }
 
 /**
@@ -61,5 +61,5 @@ export async function patchRole(id: string, req: SystemRoleApi.PatchRoleReq) {
  * @param id
  */
 export async function deleteRole(id: string) {
-  return await requestClient.delete(`/tenant/role/${id}`);
+  return await requestClient.delete(`/manage/role/${id}`);
 }

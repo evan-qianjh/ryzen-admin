@@ -18,7 +18,7 @@ export async function getPermissions(
   req: SystemPermissionApi.GetPermissionReq,
 ) {
   return await requestClient.get<SystemPermissionApi.GetPermissionRes[]>(
-    '/tenant/permissions',
+    '/manage/permissions',
     { params: req },
   );
 }
