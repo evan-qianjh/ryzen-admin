@@ -72,6 +72,7 @@ export const useAccessStore = defineStore('core-access', {
             }
           }
         }
+        return undefined;
       }
       return findMenu(this.accessMenus, path);
     },
@@ -101,11 +102,12 @@ export const useAccessStore = defineStore('core-access', {
       this.refreshToken = token;
     },
     setTokenId(tokenId: TokenId) {
-        this.tokenId = tokenId;
+      this.tokenId = tokenId;
     },
-    setToken(tokenId: TokenId,
-             accessToken: AccessToken,
-             refreshToken: RefreshToken,
+    setToken(
+      tokenId: TokenId,
+      accessToken: AccessToken,
+      refreshToken: RefreshToken,
     ) {
       this.setTokenId(tokenId);
       this.setAccessToken(accessToken);

@@ -1,11 +1,9 @@
 <script lang="ts" setup>
 import type { SetupContext } from 'vue';
-import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 import type { MenuRecordRaw } from '@vben/types';
 
-import { computed, onMounted, useSlots, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { computed, useSlots, watch } from 'vue';
 
 import { useRefresh } from '@vben/hooks';
 import { $t, i18n } from '@vben/locales';
@@ -174,6 +172,7 @@ const {
   sidebarActive,
   sidebarMenus,
   mixHeaderMenus,
+  headerToggleSidebar,
   sidebarVisible,
 } = useMixedMenu();
 
@@ -223,25 +222,6 @@ function clickLogo() {
   emit('clickLogo');
 }
 
-function autoCollapseMenuByRouteMeta(route: RouteLocationNormalizedLoaded) {
-  // 只在双列模式下生效
-  if (
-    ['header-mixed-nav', 'sidebar-mixed-nav'].includes(
-      preferences.app.layout,
-    ) &&
-    route.meta &&
-    route.meta.hideInMenu
-  ) {
-    sidebarExtraVisible.value = false;
-  }
-}
-
-const route = useRoute();
-
-onMounted(() => {
-  autoCollapseMenuByRouteMeta(route);
-});
-
 watch(
   () => preferences.app.layout,
   async (val) => {
@@ -262,8 +242,7 @@ function refreshAll() {
   refresh();
 }
 
-// 语言更新后，刷新页面
-// i18n.global.locale会在preference.app.locale变更之后才会更新，因此watchpreference.app.locale是不合适的，刷新页面时可能语言配置尚未完全加载完成
+// 语言资源提交后再刷新页面。
 watch(i18n.global.locale, refreshAll, { flush: 'post' });
 
 // 时区更新后，刷新页面
@@ -292,7 +271,7 @@ const headerSlots = computed(() => {
     :header-hidden="preferences.header.hidden"
     :header-mode="preferences.header.mode"
     :header-theme="headerTheme"
-    :header-toggle-sidebar-button="preferences.widget.sidebarToggle"
+    :header-toggle-sidebar-button="headerToggleSidebar"
     :header-visible="preferences.header.enable"
     :is-mobile="preferences.app.isMobile"
     :layout="layout"

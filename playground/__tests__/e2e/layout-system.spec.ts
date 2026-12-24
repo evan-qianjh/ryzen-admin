@@ -23,7 +23,7 @@ function requireRegion(
 ): RegionMetrics {
   const region = metrics.regions[name];
   if (!region) {
-    throw new Error(`Missing layout region: ${String(name)}`);
+    throw new Error(`Missing layout region: ${name}`);
   }
   return region;
 }
@@ -122,7 +122,7 @@ test('keeps the layout background continuous while content scrolls', async ({
     const scroll = document.querySelector('#__vben_layout_scroll');
     const main = document.querySelector('#__vben_main_content');
     if (!(scroll instanceof HTMLElement) || !(main instanceof HTMLElement)) {
-      throw new Error('Layout scroll regions are missing');
+      throw new TypeError('Layout scroll regions are missing');
     }
 
     const spacer = document.createElement('div');
@@ -196,7 +196,7 @@ test('preserves content sizing across footer modes in short viewports', async ({
             !(main instanceof HTMLElement) ||
             !(scroll instanceof HTMLElement)
           ) {
-            throw new Error('Layout content regions are missing');
+            throw new TypeError('Layout content regions are missing');
           }
 
           const footerRect = footer?.getBoundingClientRect();
@@ -302,7 +302,7 @@ test('keeps appendToMain drawers within the available content height', async ({
         !(main instanceof HTMLElement) ||
         !(scroll instanceof HTMLElement)
       ) {
-        throw new Error('Drawer layout regions are missing');
+        throw new TypeError('Drawer layout regions are missing');
       }
 
       const spacer = document.createElement('div');
@@ -497,6 +497,39 @@ test('keeps all header modes bound to the layout scroll container', async ({
       await waitForLayoutSettled(layoutPage);
     });
   }
+});
+
+test('keeps the mobile header and tab bar in the viewport', async ({
+  layoutPage,
+}) => {
+  await configureDesktopRolePage(layoutPage);
+  const header = layoutPage.locator('[data-layout-region="header"]');
+  const accountMenu = header
+    .locator('header button[aria-haspopup="menu"]')
+    .last();
+
+  for (const width of [390, 320]) {
+    await layoutPage.setViewportSize({ height: 844, width });
+    await expect(
+      layoutPage.locator('[data-layout-region="layout"]'),
+    ).toHaveAttribute('data-mobile', 'true');
+    await expect
+      .poll(async () => {
+        const rect = await header.boundingBox();
+        return rect && [rect.x, rect.width];
+      })
+      .toEqual([0, width]);
+    await expect(header.locator('section')).toBeInViewport({ ratio: 1 });
+    await expect(accountMenu).toBeInViewport({ ratio: 1 });
+  }
+
+  const actions = header.locator('[data-layout-region="header-actions"]');
+  const lastAction = actions.getByRole('button').last();
+  await lastAction.scrollIntoViewIfNeeded();
+  await expect(lastAction).toBeInViewport({ ratio: 1 });
+  await accountMenu.click();
+  await expect(layoutPage.getByRole('menu')).toBeVisible();
+  await layoutPage.keyboard.press('Escape');
 });
 
 test('animates the mobile sidebar without changing the desktop collapse state', async ({
