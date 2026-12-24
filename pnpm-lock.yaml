@@ -648,6 +648,9 @@ importers:
 
   apps/ryzen-manage:
     dependencies:
+      '@vben-core/typings':
+        specifier: workspace:*
+        version: link:../../packages/@core/base/typings
       '@vben/access':
         specifier: workspace:*
         version: link:../../packages/effects/access
