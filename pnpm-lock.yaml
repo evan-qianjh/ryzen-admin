@@ -655,7 +655,7 @@ importers:
         specifier: 'catalog:'
         version: 1.15.11
 
-  apps/ryzen-tenant:
+  apps/ryzen-manage:
     dependencies:
       '@vben/access':
         specifier: workspace:*
